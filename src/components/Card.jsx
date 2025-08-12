@@ -29,7 +29,7 @@ export default function Card({ shuffleCards, score, setScore, highScore, setHigh
     }, [card.name])
 
     return (
-        <div onClick={handleClick}>
+        <div onClick={handleClick} className='w-1/3 inline-block'>
             <img src={imgUrl} alt={`Pokemon ${card.id}`} />
         </div>
     )
