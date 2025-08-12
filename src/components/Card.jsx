@@ -1,23 +1,26 @@
 import { useEffect } from 'react'
 import { useState } from 'react'
 
-export default function Card({ shuffleCards, score, setScore, highScore, setHighScore, card }) {
+export default function Card({ shuffleCards, score, setScore, highScore, setHighScore, card, resetGame }) {
     const [imgUrl, setImgUrl] = useState('')
 
     const handleClick = () => {
         // Logic to handle card click
         // For example, increment score or check if the card was already clicked
         if (card.clicked) {
-            setScore(0)
-            card.clicked = false
-        } else {
-            setScore(prevScore => prevScore + 1)
+            resetGame()
+            return
+        }
 
-            if (score + 1 > highScore) {
-                setHighScore(score + 1)
-            }
+        const newScore = score + 1
+        setScore(newScore)
+        setHighScore(Math.max(newScore, highScore))
+        card.clicked = true
 
-            card.clicked = true
+        if (newScore === 9) {
+            alert('You win!')
+            resetGame()
+            return
         }
         shuffleCards()
     }

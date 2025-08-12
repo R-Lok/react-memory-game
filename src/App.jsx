@@ -58,6 +58,13 @@ function App() {
     setCards(shuffled)
   }
 
+  function resetGame() {
+    cards.forEach(card => {
+      card.clicked = false
+    })
+    setScore(0)
+  }
+
 
   return (
     <>
@@ -72,7 +79,8 @@ function App() {
         score={score}
         setScore={setScore}
         highScore={highScore}
-        setHighScore={setHighScore}>
+        setHighScore={setHighScore}
+        resetGame={resetGame}>
       </GameContainer>
     </>
   )
