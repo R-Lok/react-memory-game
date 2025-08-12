@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { useState } from 'react';
+import { useEffect } from 'react'
+import { useState } from 'react'
 
 export default function Card({ shuffleCards, score, setScore, highScore, setHighScore, card }) {
     const [imgUrl, setImgUrl] = useState('')
@@ -11,7 +11,7 @@ export default function Card({ shuffleCards, score, setScore, highScore, setHigh
             setScore(0)
             card.clicked = false
         } else {
-            setScore(prevScore => prevScore + 1);
+            setScore(prevScore => prevScore + 1)
 
             if (score + 1 > highScore) {
                 setHighScore(score + 1)
@@ -20,18 +20,18 @@ export default function Card({ shuffleCards, score, setScore, highScore, setHigh
             card.clicked = true
         }
         shuffleCards()
-    };
+    }
 
     useEffect(() => {
-        const response = fetch(`https://pokeapi.co/api/v2/pokemon/${card.name}`);
+        const response = fetch(`https://pokeapi.co/api/v2/pokemon/${card.name}`)
         response.then(res => res.json()).then(data => setImgUrl(data.sprites.other['official-artwork'].front_default))
 
-    }, [card.name]);
+    }, [card.name])
 
     return (
         <div onClick={handleClick}>
             <img src={imgUrl} alt={`Pokemon ${card.id}`} />
         </div>
-    );
+    )
 
 }

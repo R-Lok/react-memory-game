@@ -1,4 +1,4 @@
-import Card from "./Card.jsx";
+import Card from "./Card.jsx"
 
 export default function GameContainer({ cards, shuffleCards, score, setScore, highScore, setHighScore }) {
     return (

@@ -62,7 +62,8 @@ function App() {
   return (
     <>
       <div>
-        <h1>Memory Game</h1>
+        <h1>Pokemon Memory Game</h1> 
+        <p>Click on the images you have not click on yet!</p>
         <p>Score: {score} | High Score: {highScore}</p>
       </div>
       <GameContainer
