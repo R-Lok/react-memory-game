@@ -54,21 +54,31 @@ function App() {
   ])
 
   function shuffleCards() {
-    const shuffled = [...cards]
-    for (let i = shuffled.length - 1; i > 0; i--) {
-      let j = Math.floor(Math.random() * (i + 1))
-      let temp = shuffled[i]
-      shuffled[i] = shuffled[j]
-      shuffled[j] = temp
-    }
-    setCards(shuffled)
+
+    setCards(prevCards => {
+      const shuffled = [...prevCards]
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        let j = Math.floor(Math.random() * (i + 1))
+        let temp = shuffled[i]
+        shuffled[i] = shuffled[j]
+        shuffled[j] = temp
+      }
+      return shuffled
+    })
   }
 
   function resetGame() {
-    cards.forEach(card => {
-      card.clicked = false
-    })
+    setCards(cards.map(card => ({ ...card, clicked: false })))
+    shuffleCards()
     setScore(0)
+  }
+
+  function setCardClicked(id) {
+    setCards(prevCards =>
+      prevCards.map(card =>
+        card.id === id ? { ...card, clicked: true } : card
+      )
+    )
   }
 
 
@@ -86,7 +96,8 @@ function App() {
         setScore={setScore}
         highScore={highScore}
         setHighScore={setHighScore}
-        resetGame={resetGame}>
+        resetGame={resetGame}
+        setCardClicked={setCardClicked}>
       </GameContainer>
     </>
   )
