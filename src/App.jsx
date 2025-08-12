@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import  GameContainer  from './components/GameContainer'
+import GameContainer from './components/GameContainer'
 import './App.css'
 
 function App() {
@@ -54,7 +54,13 @@ function App() {
   ])
 
   function shuffleCards() {
-    const shuffled = [...cards].sort(() => Math.random() - 0.5)
+    const shuffled = [...cards]
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      let j = Math.floor(Math.random() * (i + 1))
+      let temp = shuffled[i]
+      shuffled[i] = shuffled[j]
+      shuffled[j] = temp
+    }
     setCards(shuffled)
   }
 
@@ -69,7 +75,7 @@ function App() {
   return (
     <>
       <div>
-        <h1>Pokemon Memory Game</h1> 
+        <h1>Pokemon Memory Game</h1>
         <p>Click on the images you have not clicked on yet!</p>
         <p>Score: {score} | High Score: {highScore}</p>
       </div>
