@@ -1,0 +1,80 @@
+import { useState } from 'react'
+import  GameContainer  from './components/GameContainer'
+import './App.css'
+
+function App() {
+  const [score, setScore] = useState(0)
+  const [highScore, setHighScore] = useState(0)
+  const [cards, setCards] = useState([
+    {
+      id: 1,
+      name: 'Ditto',
+      clicked: false
+    },
+    {
+      id: 2,
+      name: 'Snorlax',
+      clicked: false
+    },
+    {
+      id: 3,
+      name: 'Eevee',
+      clicked: false
+    },
+    {
+      id: 4,
+      name: 'Meowth',
+      clicked: false
+    },
+    {
+      id: 5,
+      name: 'Jigglypuff',
+      clicked: false
+    },
+    {
+      id: 6,
+      name: 'Squirtle',
+      clicked: false
+    },
+    {
+      id: 7,
+      name: 'Charmander',
+      clicked: false
+    },
+    {
+      id: 8,
+      name: 'Bulbasaur',
+      clicked: false
+    },
+    {
+      id: 9,
+      name: 'Pikachu',
+      clicked: false
+    },
+  ])
+
+  function shuffleCards() {
+    const shuffled = [...cards].sort(() => Math.random() - 0.5)
+    setCards(shuffled)
+  }
+
+
+  return (
+    <>
+      <div>
+        <h1>Memory Game</h1>
+        <p>Score: {score} | High Score: {highScore}</p>
+      </div>
+      <GameContainer
+        cards={cards}
+        shuffleCards={shuffleCards}
+        score={score}
+        setScore={setScore}
+        highScore={highScore}
+        setHighScore={setHighScore}>
+      </GameContainer>
+    </>
+  )
+}
+
+export default App
